@@ -29,7 +29,7 @@ both a PostgreSQL database and the API server.
 
 ```bash
 git clone <this repo>
-cd zab-dam
+cd zapppppix
 cp .env.example .env  # customise values if desired
 docker compose up -d --build
 ```
@@ -65,7 +65,7 @@ Python 3.11+ and PostgreSQL installed.
 3. Start a PostgreSQL instance and create an empty database, e.g.:
 
    ```bash
-   createdb zab_dam
+   createdb zapppppix
    ```
 
 4. Copy `.env.example` to `.env` and adjust the `DATABASE_URL` to point
@@ -86,7 +86,7 @@ The service is configured via the following environment variables (see
 
 | Name                   | Description                                               | Default                           |
 |------------------------|-----------------------------------------------------------|-----------------------------------|
-| `DATABASE_URL`         | PostgreSQL connection URI                                | `postgresql://postgres:postgres@db:5432/zab_dam` |
+| `DATABASE_URL`         | PostgreSQL connection URI                                | `postgresql://postgres:postgres@db:5432/zapppppix` |
 | `ADMIN_TOKEN`          | API key granting admin privileges                        | `change-me-admin-token`           |
 | `LOG_LEVEL`            | Log level (`DEBUG`, `INFO`, `WARNING`, `ERROR`)          | `INFO`                            |
 | `RATE_LIMIT_PER_MINUTE`| Maximum requests per minute per API key                  | `60`                              |
