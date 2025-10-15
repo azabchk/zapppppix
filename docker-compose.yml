@@ -1,0 +1,47 @@
+# docker-compose.yml (بدون مفتاح version لأنه مُهمَل في Compose v2)
+
+services:
+  db:
+    image: postgres:13
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-zapppppix}
+      POSTGRES_USER: ${POSTGRES_USER:-postgres_zapppppix}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres_zapppppix}
+    ports:
+      - "${POSTGRES_PORT:-5433}:5432"
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h localhost -p 5432 || exit 1"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 5s
+
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      # مُلزِم أن تكون مضبوطة في .env
+      DATABASE_URL: "${DATABASE_URL:?set DATABASE_URL in .env}"
+      ADMIN_TOKEN: "${ADMIN_TOKEN:?set ADMIN_TOKEN in .env}"
+      LOG_LEVEL: "${LOG_LEVEL:-INFO}"
+      RATE_LIMIT_PER_MINUTE: "${RATE_LIMIT_PER_MINUTE:-60}"
+      ALLOWED_ORIGINS: "${ALLOWED_ORIGINS:-*}"
+    ports:
+      - "${WEB_PORT:-8000}:8000"
+    restart: unless-stopped
+    healthcheck:
+      # بدون الحاجة لتثبيت curl داخل الصورة
+      test: ["CMD-SHELL", "python -c \"import urllib.request; urllib.request.urlopen('http://localhost:8000/health')\""]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  db_data:
