@@ -1,7 +1,6 @@
-# Zab‑Dam Exchange API
+# Zapppppix
 
-**Zab‑Dam** is a polished remake of the educational **tochka** trading
-platform. It exposes a simple REST API for registering users, placing
+It exposes a simple REST API for registering users, placing
 market or limit orders and managing account balances. The service is
 built with FastAPI, SQLAlchemy and PostgreSQL and is designed to be
 straightforward to run in development while remaining clear enough to
