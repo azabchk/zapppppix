@@ -1,0 +1,20 @@
+[
+  {
+    "ticker": "RUB",
+    "amount": 1,
+    "price": 100,
+    "timestamp": "2025-10-20T14:26:16.589371Z"
+  },
+  {
+    "ticker": "RUB",
+    "amount": 1,
+    "price": 100,
+    "timestamp": "2025-10-20T14:08:05.314433Z"
+  },
+  {
+    "ticker": "RUB",
+    "amount": 1,
+    "price": 100,
+    "timestamp": "2025-10-20T14:02:51.312813Z"
+  }
+]

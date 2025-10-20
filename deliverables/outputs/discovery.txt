@@ -1,0 +1,6 @@
+  instrument:        /api/v1/public/instrument
+  orderbook:         /api/v1/public/orderbook/{ticker}
+  trades/transactions:/api/v1/public/transactions/{ticker}
+  order(POST):       /api/v1/order
+  order GET {id}:    /api/v1/order/{order_id}
+  order DELETE {id}: /api/v1/order/{order_id}

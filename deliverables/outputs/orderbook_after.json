@@ -1,0 +1,9 @@
+{
+  "bid_levels": [
+    {
+      "price": 100,
+      "qty": 2
+    }
+  ],
+  "ask_levels": []
+}
